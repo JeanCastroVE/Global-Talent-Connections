@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="module_category_sample" model="ir.module.category">
+            <field name="name">Muestras</field>
+            <field name="description">Gestión de solicitudes de muestras de producto</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Usuario interno: puede crear y ver solicitudes -->
+        <record id="group_sample_user" model="res.groups">
+            <field name="name">Usuario de Muestras</field>
+            <field name="category_id" ref="module_category_sample"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Responsable de Muestras: puede confirmar, enviar y rechazar -->
+        <record id="group_sample_manager" model="res.groups">
+            <field name="name">Responsable de Muestras</field>
+            <field name="category_id" ref="module_category_sample"/>
+            <field name="implied_ids" eval="[(4, ref('group_sample_user'))]"/>
+        </record>
+
+        <!-- Administrador: puede cancelar solicitudes ya confirmadas -->
+        <record id="group_sample_admin" model="res.groups">
+            <field name="name">Administrador de Muestras</field>
+            <field name="category_id" ref="module_category_sample"/>
+            <field name="implied_ids" eval="[(4, ref('group_sample_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

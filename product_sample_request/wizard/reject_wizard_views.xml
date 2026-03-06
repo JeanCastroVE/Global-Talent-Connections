@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sample_request_reject_wizard_form" model="ir.ui.view">
+        <field name="name">product.sample.request.reject.wizard.form</field>
+        <field name="model">product.sample.request.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Motivo de Rechazo">
+                <group>
+                    <field name="sample_request_id" readonly="1"/>
+                    <field name="rejection_reason"
+                           placeholder="Indique el motivo por el que se rechaza la muestra..."
+                           nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_rejection"
+                            string="Confirmar Rechazo"
+                            type="object"
+                            class="btn-danger"/>
+                    <button string="Cancelar"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

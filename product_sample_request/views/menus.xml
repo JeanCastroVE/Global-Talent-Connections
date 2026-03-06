@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sample_root"
+              name="Muestras"
+              sequence="80"
+              web_icon="product_sample_request,static/description/icon.png"/>
+
+    <menuitem id="menu_sample_requests"
+              name="Solicitudes de Muestra"
+              parent="menu_sample_root"
+              action="action_product_sample_request"
+              sequence="10"/>
+
+    <menuitem id="menu_sample_config"
+              name="Configuración"
+              parent="menu_sample_root"
+              sequence="99"
+              groups="product_sample_request.group_sample_admin"/>
+
+</odoo>

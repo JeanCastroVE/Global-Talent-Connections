@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sample_request_user,product.sample.request.user,model_product_sample_request,product_sample_request.group_sample_user,1,1,1,0
+access_sample_request_manager,product.sample.request.manager,model_product_sample_request,product_sample_request.group_sample_manager,1,1,1,0
+access_sample_request_admin,product.sample.request.admin,model_product_sample_request,product_sample_request.group_sample_admin,1,1,1,1
+access_reject_wizard_user,product.sample.request.reject.wizard.user,model_product_sample_request_reject_wizard,product_sample_request.group_sample_manager,1,1,1,1
